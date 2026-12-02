@@ -14,7 +14,7 @@ Mémoire du projet : à lire avant de reprendre le travail, à compléter après
 
 - Dépôt : `EuropaSoft-eu/ArtCraftOnlineNotOfficial` (renommé le 14/11/2026, ancien nom `craft`).
 - Site : https://europasoft-eu.github.io/ArtCraftOnlineNotOfficial/ (l'ancienne adresse `/craft/` répond 404 ; la casse compte).
-- L'adresse du site est en dur dans `publier.yml` (`SITE_URL`), `README.md` et `AppInfo.json` : à corriger à chaque renommage, sinon la vérification planifiée ne trouve plus `versions.json` et reconstruit à chaque passage.
+- L'adresse du site est en dur dans `publier.yml` (`SITE_URL`), `README.md`, `AppInfo.json` et `template/index.html` (appel à l'API GitHub pour la dernière vérification) : à corriger à chaque renommage, sinon la vérification planifiée ne trouve plus `versions.json` et reconstruit à chaque passage.
 
 ## Tester en local
 
@@ -24,6 +24,7 @@ Mémoire du projet : à lire avant de reprendre le travail, à compléter après
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-12-02 | 1.11 | « Dernière vérification le … » sous le titre : la page lit le dernier passage réussi de `publier.yml` sur l'API publique GitHub (nom du dépôt en dur dans `template/index.html`, à corriger aussi en cas de renommage) ; à défaut, heure de publication. Vérification du 02/12/2026 : PdfCraft 0.23.2 et SolidCraft 0.54.0 étiquetées après la vérification de 03h34, reconstruction relancée à la main à 12h11. |
 | 2026-11-22 | 1.10 | SolidCraft ajoutée (dépôt `tangency-labs/solidcraft`) ; `build.py` accepte un dépôt « propriétaire/nom ». |
 | 2026-11-22 | 1.9 | Craft Anything ajoutée (`apps.json`). |
 | 2026-11-20 | 1.8 | TextureCraft et MaterialCraft ajoutées (`apps.json`). |
