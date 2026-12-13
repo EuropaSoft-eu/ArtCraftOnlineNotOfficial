@@ -5,7 +5,7 @@ Mémoire du projet : à lire avant de reprendre le travail, à compléter après
 ## Principe
 
 - Le dépôt ne contient pas les apps. `build.py` télécharge la dernière release web de chaque dépôt `storytold/<app>` (liste dans `apps.json`) et génère le site.
-- `.github/workflows/publier.yml` publie sur GitHub Pages depuis `main` : à chaque push, à la main, et toutes les 3 heures si une app a changé (`build.py --check` compare `versions.json` du site aux releases).
+- `.github/workflows/publier.yml` publie sur GitHub Pages depuis `main` : à chaque push, à la main, et toutes les 3 heures. Chaque publication reconstruit le site, ce qui met à jour la date de « dernière vérification » affichée en pied de page (`{{DATE}}`). `build.py --check` (comparaison `versions.json` / releases) n'est plus appelé par le workflow.
 - Les tâches planifiées GitHub sont irrégulières : écarts constatés de 4 à 13 heures entre deux vérifications.
 - Page d'accueil : `template/index.html` (jetons `{{CARDS}}`, `{{DATE}}`, `{{DATE_ISO}}`). Service worker : `template/sw.js`.
 - Version et journal des changements du site : `AppInfo.json`.
@@ -24,6 +24,7 @@ Mémoire du projet : à lire avant de reprendre le travail, à compléter après
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-12-13 | 1.11 | Date et heure de la dernière vérification affichées en pied de page ; le workflow republie à chaque passage de 3 heures. Vérification du jour : les 17 apps sont à jour. |
 | 2026-11-22 | 1.10 | SolidCraft ajoutée (dépôt `tangency-labs/solidcraft`) ; `build.py` accepte un dépôt « propriétaire/nom ». |
 | 2026-11-22 | 1.9 | Craft Anything ajoutée (`apps.json`). |
 | 2026-11-20 | 1.8 | TextureCraft et MaterialCraft ajoutées (`apps.json`). |
